@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ADAM Brain</string>
+    <string name="channel_name">Autonomous Swarm Server</string>
+    <string name="channel_description">Keeps the embedded local server and autonomous swarm lanes running 24/7.</string>
+</resources>

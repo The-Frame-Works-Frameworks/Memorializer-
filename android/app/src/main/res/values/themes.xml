@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.AdamsBrain" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:statusBarColor">#0A0D14</item>
+        <item name="android:navigationBarColor">#0A0D14</item>
+        <item name="android:windowBackground">#0A0D14</item>
+    </style>
+</resources>

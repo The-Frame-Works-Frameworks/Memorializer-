@@ -1,0 +1,14 @@
+{
+  "name": "The Adamic Memoryorializer",
+  "description": "An intelligent application to automatically categorize, cluster, and organize exported chat logs from Gemini, ChatGPT, and AI Studio into structured projects. Upload your files and let AI reconstruct them into logical, thematic collections.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

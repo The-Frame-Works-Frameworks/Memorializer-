@@ -1,0 +1,273 @@
+{
+  "entities": {
+    "Archive": {
+      "title": "Archive",
+      "description": "A user's Second Brain and neural archive",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The ID of the user who owns this archive" },
+        "categories": { "type": "array", "description": "List of categories" },
+        "globalInventory": { "type": "array", "description": "List of global inventory snippets" },
+        "globalManifest": { "type": "string", "description": "Global manifest for the archive" },
+        "entities": { "type": "array", "description": "Extracted Second Brain entities with components, invariants, and versions" },
+        "connections": { "type": "array", "description": "Directed relationships between Second Brain entities" },
+        "sourceDocuments": { "type": "array", "description": "Full original source documents for complete viewing" },
+        "appConfig": { "type": "object", "description": "User and AI self-modification configuration for the app" },
+        "generatedImages": { "type": "array", "description": "Images created or edited in the studio" },
+        "workItems": { "type": "array", "description": "Prioritized Work Queue items derived from entities" },
+        "claimLog": { "type": "array", "description": "Log of agent work claims, releases, and completions" },
+        "agents": { "type": "array", "description": "Thinking agents roster" },
+        "playbooks": { "type": "array", "description": "Markdown scaffold playbooks tagged to roles" },
+        "approvals": { "type": "array", "description": "Approvals inbox items requested by agents" },
+        "runs": { "type": "array", "description": "Agent run summaries and checkpoints" },
+        "vaultSecrets": { "type": "array", "description": "AES-256-GCM sealed Vault secret envelopes and ACL policies" },
+        "vaultVerificationLogs": { "type": "array", "description": "A.D.A.M. self-verification access audit ledger" },
+        "phonePairings": { "type": "array", "description": "Paired mobile Termux verification daemon registrations" },
+        "pagerChallenges": { "type": "array", "description": "Dual-channel Pager verification challenges and HMAC proofs" },
+        "extensionAdapters": { "type": "array", "description": "Configured Chromium active-tab DOM site adapters" },
+        "extensionTasks": { "type": "array", "description": "Queued & synced external LLM continuation dialogue tasks" },
+        "pendingWorkspaceMutations": { "type": "array", "description": "Staged Google Calendar and Sheets mutations awaiting user confirmation" },
+        "holonNodes": { "type": "array", "description": "Autonomous holon tree nodes and charters" },
+        "holonHistory": { "type": "array", "description": "Holon tree snapshots" },
+        "holonReceipts": { "type": "array", "description": "Holon execution receipts" },
+        "axiomaticSyntheses": { "type": "array", "description": "Generated axiomatic synthesis results" },
+        "scoutGuides": { "type": "array", "description": "Scout Agent UI/Docs/Walkthrough/Reddit granular action vine dossiers" },
+        "updatedAt": { "type": "number", "description": "Timestamp of the last update" }
+      },
+      "required": ["userId", "categories", "globalInventory", "globalManifest", "entities", "connections", "updatedAt"]
+    },
+    "ThinkingAgent": {
+      "title": "ThinkingAgent",
+      "description": "Agent definition in users/{uid}/agents/{agentId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "skills": { "type": "array" },
+        "provider": { "type": "string" },
+        "model": { "type": "string" },
+        "thinking": { "type": "boolean" },
+        "autonomy": { "type": "string" },
+        "status": { "type": "string" },
+        "currentClaimId": { "type": "string" },
+        "currentClaimTitle": { "type": "string" },
+        "tokensToday": { "type": "number" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "name", "role", "model"]
+    },
+    "BrainEntityDoc": {
+      "title": "BrainEntityDoc",
+      "description": "Entity document in users/{uid}/entities/{entityId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "summary": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "name", "type"]
+    },
+    "ComponentDoc": {
+      "title": "ComponentDoc",
+      "description": "Component document in users/{uid}/components/{componentId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "entityId": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "InvariantDoc": {
+      "title": "InvariantDoc",
+      "description": "Invariant document in users/{uid}/invariants/{invariantId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "rule": { "type": "string" },
+        "kind": { "type": "string" }
+      },
+      "required": ["id", "name", "rule"]
+    },
+    "ConnectionDoc": {
+      "title": "ConnectionDoc",
+      "description": "Connection document in users/{uid}/connections/{connectionId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sourceId": { "type": "string" },
+        "targetId": { "type": "string" },
+        "relationType": { "type": "string" }
+      },
+      "required": ["id", "sourceId", "targetId", "relationType"]
+    },
+    "TimelineEventDoc": {
+      "title": "TimelineEventDoc",
+      "description": "Timeline event document in users/{uid}/events/{eventId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "entityId": { "type": "string" },
+        "version": { "type": "string" },
+        "date": { "type": "string" },
+        "summary": { "type": "string" }
+      },
+      "required": ["entityId", "version", "summary"]
+    },
+    "WorkItemDoc": {
+      "title": "WorkItemDoc",
+      "description": "Work Queue item in users/{uid}/workItems/{workItemId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "entityId": { "type": "string" },
+        "status": { "type": "string" },
+        "priority": { "type": "number" }
+      },
+      "required": ["id", "title", "status"]
+    },
+    "WorkClaim": {
+      "title": "WorkClaim",
+      "description": "Transactional claim lock in users/{uid}/claims/{workItemId}",
+      "type": "object",
+      "properties": {
+        "workItemId": { "type": "string" },
+        "agentId": { "type": "string" },
+        "agentName": { "type": "string" },
+        "status": { "type": "string" },
+        "claimedAt": { "type": "string" },
+        "expiresAt": { "type": "string" }
+      },
+      "required": ["workItemId", "agentId", "status"]
+    },
+    "NoteDoc": {
+      "title": "NoteDoc",
+      "description": "Entity note in users/{uid}/notes/{noteId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "entityId": { "type": "string" },
+        "markdown": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "markdown"]
+    },
+    "AgentRun": {
+      "title": "AgentRun",
+      "description": "Agent execution run and checkpoint in users/{uid}/runs/{runId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "agentId": { "type": "string" },
+        "agentName": { "type": "string" },
+        "role": { "type": "string" },
+        "model": { "type": "string" },
+        "workItemId": { "type": "string" },
+        "state": { "type": "string" },
+        "checkpointStep": { "type": "number" },
+        "totalTokens": { "type": "number" },
+        "startedAt": { "type": "string" }
+      },
+      "required": ["id", "agentId", "state", "startedAt"]
+    },
+    "RunLedgerEvent": {
+      "title": "RunLedgerEvent",
+      "description": "Append-only step trace event in users/{uid}/runs/{runId}/events/{eventId} and users/{uid}/ledger/{eventId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "runId": { "type": "string" },
+        "step": { "type": "number" },
+        "phase": { "type": "string" },
+        "role": { "type": "string" },
+        "model": { "type": "string" },
+        "resultSummary": { "type": "string" },
+        "tokens": { "type": "number" },
+        "prevHash": { "type": "string" },
+        "eventHash": { "type": "string" },
+        "idempotencyKey": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "runId", "step", "role", "model", "prevHash", "eventHash", "idempotencyKey"]
+    },
+    "ApprovalDoc": {
+      "title": "ApprovalDoc",
+      "description": "Approval request item in users/{uid}/approvals/{approvalId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "runId": { "type": "string" },
+        "agentId": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "action", "status"]
+    }
+  },
+  "firestore": {
+    "/archives/{userId}": {
+      "schema": { "$ref": "#/entities/Archive" },
+      "description": "User specific Second Brain and neural archive storage"
+    },
+    "/users/{uid}/agents/{agentId}": {
+      "schema": { "$ref": "#/entities/ThinkingAgent" },
+      "description": "User's thinking agents roster"
+    },
+    "/users/{uid}/entities/{entityId}": {
+      "schema": { "$ref": "#/entities/BrainEntityDoc" },
+      "description": "User's Second Brain entities"
+    },
+    "/users/{uid}/components/{componentId}": {
+      "schema": { "$ref": "#/entities/ComponentDoc" },
+      "description": "User's entity components"
+    },
+    "/users/{uid}/invariants/{invariantId}": {
+      "schema": { "$ref": "#/entities/InvariantDoc" },
+      "description": "User's entity invariants"
+    },
+    "/users/{uid}/connections/{connectionId}": {
+      "schema": { "$ref": "#/entities/ConnectionDoc" },
+      "description": "User's knowledge graph connections"
+    },
+    "/users/{uid}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/TimelineEventDoc" },
+      "description": "User's timeline events"
+    },
+    "/users/{uid}/workItems/{workItemId}": {
+      "schema": { "$ref": "#/entities/WorkItemDoc" },
+      "description": "User's prioritized Work Queue items"
+    },
+    "/users/{uid}/claims/{workItemId}": {
+      "schema": { "$ref": "#/entities/WorkClaim" },
+      "description": "Transactional work queue claims expiring after 4 hours"
+    },
+    "/users/{uid}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/NoteDoc" },
+      "description": "User's Second Brain entity notes"
+    },
+    "/users/{uid}/runs/{runId}": {
+      "schema": { "$ref": "#/entities/AgentRun" },
+      "description": "Agent harness run records and checkpoints"
+    },
+    "/users/{uid}/runs/{runId}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/RunLedgerEvent" },
+      "description": "Append-only hash-chained ledger events per agent run"
+    },
+    "/users/{uid}/ledger/{eventId}": {
+      "schema": { "$ref": "#/entities/RunLedgerEvent" },
+      "description": "User's flat run ledger collection"
+    },
+    "/users/{uid}/approvals/{approvalId}": {
+      "schema": { "$ref": "#/entities/ApprovalDoc" },
+      "description": "User's agent approval requests"
+    }
+  }
+}
